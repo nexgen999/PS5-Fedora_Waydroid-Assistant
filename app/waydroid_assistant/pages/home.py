@@ -43,18 +43,19 @@ def _hero(window) -> Gtk.Widget:
         card.append(image)
 
     info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, valign=Gtk.Align.CENTER, hexpand=True)
-    title = Gtk.Label(label=paths.APP_NAME, xalign=0, wrap=True)
+    title = Gtk.Label(label=paths.APP_NAME, xalign=0, wrap=True, use_markup=False)
     title.add_css_class("wda-hero-title")
     info.append(title)
     subtitle = Gtk.Label(
         label=T("home.hero_sub", version=paths.APP_VERSION),
         xalign=0,
         wrap=True,
+        use_markup=False,
         css_classes=["caption", "dim-label"],
     )
     info.append(subtitle)
 
-    pills = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, wrap=True)
+    pills = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
     installed = bool(state.get("installed"))
     pills.append(
         common.pill(
@@ -89,7 +90,7 @@ def _quick(window) -> Gtk.Widget:
     wrapper = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     wrapper.set_margin_start(12)
     wrapper.set_margin_end(12)
-    heading = Gtk.Label(label=T("home.quick"), xalign=0)
+    heading = Gtk.Label(label=T("home.quick"), xalign=0, use_markup=False)
     heading.add_css_class("title-4")
     wrapper.append(heading)
     cards = [

@@ -48,6 +48,7 @@ class TerminalPane(Gtk.Box):
             hexpand=True,
             ellipsize=Pango.EllipsizeMode.END,
             css_classes=["wda-term-title"],
+            use_markup=False,
         )
         header.append(self.title)
 

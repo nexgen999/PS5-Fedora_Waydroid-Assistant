@@ -40,7 +40,7 @@ def page(
     if subtitle:
         header.set_title_widget(Adw.WindowTitle(title=title, subtitle=subtitle))
     else:
-        label = Gtk.Label(label=title)
+        label = Gtk.Label(label=title, use_markup=False)
         label.add_css_class("title")
         header.set_title_widget(label)
     if window is not None:
@@ -146,7 +146,7 @@ def text_button(
     if icon:
         content = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         content.append(Gtk.Image.new_from_icon_name(icon))
-        content.append(Gtk.Label(label=label))
+        content.append(Gtk.Label(label=label, use_markup=False))
         button.set_child(content)
         button.set_tooltip_text(tooltip or label)
     else:
@@ -163,7 +163,7 @@ def text_button(
 
 def pill(text: str, *classes: str) -> Gtk.Label:
     """Pastille arrondie pour un état ou une source."""
-    label = Gtk.Label(label=text, valign=Gtk.Align.CENTER)
+    label = Gtk.Label(label=text, valign=Gtk.Align.CENTER, use_markup=False)
     label.add_css_class("wda-pill")
     for css in classes:
         if css:
@@ -204,7 +204,7 @@ def avatar(name: str, size: int = 44, small: bool = False) -> Gtk.Label:
     """Pastille colorée avec l'initiale du nom (remplace une icône absente)."""
     letter = next((char for char in name if char.isalnum()), "?")
     index = sum(ord(char) for char in name) % 8
-    label = Gtk.Label(label=letter.upper(), halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+    label = Gtk.Label(label=letter.upper(), halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, use_markup=False)
     label.add_css_class("wda-avatar")
     label.add_css_class(f"av{index}")
     if small:
@@ -249,11 +249,11 @@ def empty_state(icon: str, title: str, subtitle: str = "") -> Gtk.Widget:
     image.set_pixel_size(56)
     image.add_css_class("dim-label")
     box.append(image)
-    heading = Gtk.Label(label=title, justify=Gtk.Justification.CENTER, wrap=True)
+    heading = Gtk.Label(label=title, justify=Gtk.Justification.CENTER, wrap=True, use_markup=False)
     heading.add_css_class("title-4")
     box.append(heading)
     if subtitle:
-        text = Gtk.Label(label=subtitle, justify=Gtk.Justification.CENTER, wrap=True, max_width_chars=60)
+        text = Gtk.Label(label=subtitle, justify=Gtk.Justification.CENTER, wrap=True, max_width_chars=60, use_markup=False)
         text.add_css_class("dim-label")
         box.append(text)
     return box
@@ -271,7 +271,7 @@ def notice(icon: str, text: str) -> Gtk.Widget:
     image.set_margin_bottom(10)
     image.set_valign(Gtk.Align.CENTER)
     box.append(image)
-    label = Gtk.Label(label=text, xalign=0, wrap=True, hexpand=True, margin_top=10, margin_bottom=10, margin_end=12)
+    label = Gtk.Label(label=text, xalign=0, wrap=True, hexpand=True, margin_top=10, margin_bottom=10, margin_end=12, use_markup=False)
     box.append(label)
     return box
 
@@ -348,11 +348,11 @@ def hub_card(icon: str, title: str, subtitle: str, callback: Callable) -> Gtk.Fl
     holder.append(image)
     content.append(holder)
 
-    heading = Gtk.Label(label=title, xalign=0, wrap=True, hexpand=True)
+    heading = Gtk.Label(label=title, xalign=0, wrap=True, hexpand=True, use_markup=False)
     heading.add_css_class("heading")
     content.append(heading)
 
-    text = Gtk.Label(label=subtitle, xalign=0, wrap=True, lines=3, max_width_chars=34, hexpand=True, vexpand=True)
+    text = Gtk.Label(label=subtitle, xalign=0, wrap=True, lines=3, max_width_chars=34, hexpand=True, vexpand=True, use_markup=False)
     text.add_css_class("caption")
     text.add_css_class("dim-label")
     content.append(text)

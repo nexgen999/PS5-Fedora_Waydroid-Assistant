@@ -133,7 +133,7 @@ class MainWindow(Adw.ApplicationWindow):
             logo = Gtk.Image.new_from_file(str(logo_file))
             logo.set_pixel_size(24)
             brand.append(logo)
-        self.header_title = Gtk.Label(label=paths.APP_SHORT, css_classes=["title"])
+        self.header_title = Gtk.Label(label=paths.APP_SHORT, css_classes=["title"], use_markup=False)
         brand.append(self.header_title)
         header.set_title_widget(brand)
         header.pack_start(self.spinner)
@@ -146,7 +146,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         previous_group = 1
         for section in SECTIONS:
-            row = Adw.ActionRow(title=T(section.label_key), activatable=True)
+            row = Adw.ActionRow(title=T(section.label_key), activatable=True, use_markup=False)
             if section.group != previous_group:
                 # Espace entre les groupes (Accueil / modules / À propos).
                 row.set_margin_top(12)
@@ -211,6 +211,7 @@ class MainWindow(Adw.ApplicationWindow):
             label=f"v{paths.APP_VERSION}",
             valign=Gtk.Align.CENTER,
             tooltip_text=T("header.version_tip", version=paths.APP_VERSION),
+            use_markup=False,
         )
         version.add_css_class("wda-version-pill")
 

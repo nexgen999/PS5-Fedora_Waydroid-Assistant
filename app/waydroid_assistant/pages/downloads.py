@@ -63,7 +63,7 @@ def build(window) -> Adw.NavigationPage:
     # ------------------------------------------------------------------- en cours
     rows: dict[str, dict[str, Gtk.Widget]] = {}
     if active:
-        heading = Gtk.Label(label=T("downloads.active_group"), xalign=0)
+        heading = Gtk.Label(label=T("downloads.active_group"), xalign=0, use_markup=False)
         heading.add_css_class("title-4")
         heading.set_margin_start(18)
         heading.set_margin_end(18)
@@ -171,7 +171,7 @@ def _active_card(window, item: DownloadItem, rows: dict) -> Gtk.Widget:
     card.add_css_class("wda-download-card")
 
     top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-    title = Gtk.Label(label=item.name, xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END)
+    title = Gtk.Label(label=item.name, xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END, use_markup=False)
     title.add_css_class("heading")
     top.append(title)
     status_pill = common.pill(T(f"downloads.status.{item.status}"), "accent" if item.status == "downloading" else "muted")
@@ -184,7 +184,7 @@ def _active_card(window, item: DownloadItem, rows: dict) -> Gtk.Widget:
     top.append(cancel_button)
     card.append(top)
 
-    sub = Gtk.Label(label=_active_subtitle(item), xalign=0, wrap=True, css_classes=["caption", "dim-label"])
+    sub = Gtk.Label(label=_active_subtitle(item), xalign=0, wrap=True, css_classes=["caption", "dim-label"], use_markup=False)
     card.append(sub)
 
     bar = Gtk.ProgressBar(fraction=item.fraction, hexpand=True)

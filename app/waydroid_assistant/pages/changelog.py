@@ -44,7 +44,7 @@ def _release_card(release: dict, current: bool) -> Gtk.Widget:
     card.set_hexpand(True)
 
     head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-    version = Gtk.Label(label=T("changelog.release", version=release["version"]), xalign=0, hexpand=True)
+    version = Gtk.Label(label=T("changelog.release", version=release["version"]), xalign=0, hexpand=True, use_markup=False)
     version.add_css_class("wda-release")
     head.append(version)
     if current:
@@ -52,17 +52,17 @@ def _release_card(release: dict, current: bool) -> Gtk.Widget:
     card.append(head)
 
     if release["date"]:
-        date = Gtk.Label(label=T("changelog.released", date=date_label(release["date"])), xalign=0)
+        date = Gtk.Label(label=T("changelog.released", date=date_label(release["date"])), xalign=0, use_markup=False)
         date.add_css_class("caption")
         date.add_css_class("dim-label")
         card.append(date)
 
     for section, items in release["sections"]:
         if section:
-            title = Gtk.Label(label=section, xalign=0, margin_top=6)
+            title = Gtk.Label(label=section, xalign=0, margin_top=6, use_markup=False)
             title.add_css_class("heading")
             card.append(title)
         for item in items:
-            label = Gtk.Label(label=f"•  {item}", xalign=0, wrap=True, selectable=True)
+            label = Gtk.Label(label=f"•  {item}", xalign=0, wrap=True, selectable=True, use_markup=False)
             card.append(label)
     return card

@@ -23,7 +23,7 @@ def build(window) -> Adw.NavigationPage:
     spinner = Gtk.Spinner(valign=Gtk.Align.CENTER)
     spinner.start()
     loading.append(spinner)
-    loading.append(Gtk.Label(label=T("catalog.loading")))
+    loading.append(Gtk.Label(label=T("catalog.loading"), use_markup=False))
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
     box.append(loading)
     box.append(content)
@@ -110,6 +110,7 @@ def _microg_group(window, release, error: str) -> Adw.PreferencesGroup:
         expander = Adw.ExpanderRow(
             title=T("catalog.microg_variants"),
             subtitle=T("catalog.microg_variants_sub", count=len(release.variants)),
+            use_markup=False,
         )
         for variant in release.variants:
             label = T(variant.label_key)
@@ -185,7 +186,7 @@ def _revanced_group(window, apps, error: str) -> Adw.PreferencesGroup:
         subtitle = T("catalog.variants_count", count=len(entry.variants))
         if entry.needs_microg:
             subtitle += " · " + T("catalog.needs_microg")
-        expander = Adw.ExpanderRow(title=entry.name, subtitle=subtitle)
+        expander = Adw.ExpanderRow(title=entry.name, subtitle=subtitle, use_markup=False)
         expander.add_prefix(common.avatar(entry.name, 36, small=True))
         for variant in entry.variants:
             mask = T("catalog.variant_sub", arch=T(f"catalog.arch.{variant.arch}"), channel=T(f"catalog.channel.{variant.channel}"))
