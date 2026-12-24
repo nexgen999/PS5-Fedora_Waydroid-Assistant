@@ -141,6 +141,8 @@ awk -v bin="$BIN" '
     { print }
 ' "$PREFIX/app/${SLUG}.desktop" > "$DESKTOP"
 chmod 0644 "$DESKTOP"
+# Ancien nom du fichier .desktop : on le retire pour éviter un doublon dans le menu.
+rm -f "$(dirname "$DESKTOP")/${SLUG}.desktop" 2>/dev/null || true
 
 for size in $SIZES; do
     if [ -f "$PREFIX/app/icons/$size/${SLUG}.png" ]; then
