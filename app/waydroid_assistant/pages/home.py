@@ -29,7 +29,8 @@ def build(window) -> Adw.NavigationPage:
 
 def _hero(window) -> Gtk.Widget:
     state = window.waydroid_state()
-    card = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18)
+    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    card.set_halign(Gtk.Align.CENTER)
     card.set_margin_top(18)
     card.set_margin_bottom(6)
     card.set_margin_start(12)
@@ -38,26 +39,34 @@ def _hero(window) -> Gtk.Widget:
     icon_file = paths.ICONS_DIR / "256" / f"{paths.APP_SLUG}.png"
     if not icon_file.is_file():
         icon_file = paths.ICONS_DIR / "128" / f"{paths.APP_SLUG}.png"
+    if not icon_file.is_file():
+        icon_file = paths.ICONS_DIR / f"{paths.APP_SLUG}.png"
     if icon_file.is_file():
         image = Gtk.Image.new_from_file(str(icon_file))
-        image.set_pixel_size(104)
-        image.set_valign(Gtk.Align.CENTER)
+        image.set_pixel_size(112)
+        image.set_halign(Gtk.Align.CENTER)
         card.append(image)
 
-    info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, valign=Gtk.Align.CENTER, hexpand=True)
-    title = Gtk.Label(label=paths.APP_NAME, xalign=0, wrap=True, use_markup=False)
-    title.add_css_class("wda-hero-title")
-    info.append(title)
-    subtitle = Gtk.Label(
-        label=T("home.hero_sub", version=paths.APP_VERSION),
-        xalign=0,
+    title = Gtk.Label(
+        label=paths.APP_NAME,
         wrap=True,
         use_markup=False,
+        justify=Gtk.Justification.CENTER,
+        halign=Gtk.Align.CENTER,
+    )
+    title.add_css_class("wda-hero-title")
+    card.append(title)
+    subtitle = Gtk.Label(
+        label=T("home.hero_sub", version=paths.APP_VERSION),
+        wrap=True,
+        use_markup=False,
+        justify=Gtk.Justification.CENTER,
+        halign=Gtk.Align.CENTER,
         css_classes=["caption", "dim-label"],
     )
-    info.append(subtitle)
+    card.append(subtitle)
 
-    pills = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+    pills = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, halign=Gtk.Align.CENTER)
     installed = bool(state.get("installed"))
     pills.append(
         common.pill(
@@ -80,8 +89,7 @@ def _hero(window) -> Gtk.Widget:
                 "installed" if session_on else "muted",
             )
         )
-    info.append(pills)
-    card.append(info)
+    card.append(pills)
     return card
 
 

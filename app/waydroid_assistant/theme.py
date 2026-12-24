@@ -36,7 +36,7 @@ ACCENT_ORDER = ("blue", "teal", "green", "yellow", "orange", "red", "pink", "pur
 # applications PS5 Fedora : bandeau d'accueil, pastilles, tuiles, terminal).
 APP_CSS = """
 .wda-hero-title {
-    font-size: 1.5em;
+    font-size: 1.8em;
     font-weight: 800;
 }
 .wda-pill {
@@ -159,23 +159,8 @@ button.wda-hub-card:active {
     background-color: alpha(@window_fg_color, 0.03);
     border-bottom: 1px solid alpha(@window_fg_color, 0.08);
 }
-.wda-hero-card {
-    padding: 20px 22px 20px 22px;
-    border-radius: 20px;
-    background-color: alpha(@window_fg_color, 0.045);
-    border: 1px solid alpha(@window_fg_color, 0.09);
-}
-.wda-hero-icon {
-    padding: 8px;
-    border-radius: 18px;
-    background-color: transparent;
-}
-.wda-hero-card .wda-hero-title {
-    font-size: 1.8em;
-}
-.wda-hero-card .wda-pill {
-    padding: 3px 12px;
-    font-weight: 600;
+.wda-hero-title {
+    margin-top: 2px;
 }
 .wda-compact list row,
 .wda-compact .wda-compact-row {

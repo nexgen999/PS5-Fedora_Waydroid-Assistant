@@ -111,12 +111,17 @@ cp -a "$SOURCE/waydroid_assistant" "$PREFIX/app/waydroid_assistant"
 cp -a "$SOURCE/langs" "$PREFIX/app/langs"
 
 for size in $SIZES; do
-    if [ -f "$SOURCE/icons/$size/${SLUG}.png" ]; then
-        install -Dm0644 "$SOURCE/icons/$size/${SLUG}.png" "$PREFIX/app/icons/$size/${SLUG}.png"
+    icon_src="$SOURCE/icons/$size/${SLUG}.png"
+    # Ancien nom des fichiers d'icônes (archives plus anciennes).
+    [ -f "$icon_src" ] || icon_src="$SOURCE/icons/$size/waydroid-assistant.png"
+    if [ -f "$icon_src" ]; then
+        install -Dm0644 "$icon_src" "$PREFIX/app/icons/$size/${SLUG}.png"
     fi
 done
-if [ -f "$SOURCE/icons/${SLUG}.png" ]; then
-    install -Dm0644 "$SOURCE/icons/${SLUG}.png" "$PREFIX/app/icons/${SLUG}.png"
+icon_src="$SOURCE/icons/${SLUG}.png"
+[ -f "$icon_src" ] || icon_src="$SOURCE/icons/waydroid-assistant.png"
+if [ -f "$icon_src" ]; then
+    install -Dm0644 "$icon_src" "$PREFIX/app/icons/${SLUG}.png"
 fi
 
 # Notes de version : l'application lit app/CHANGELOG.md (ou .en.md).

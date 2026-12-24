@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/icons/256/waydroid-assistant.png" width="140" alt="Icône PS5 Fedora - Waydroid Assistant">
+  <img src="app/icons/256/ps5-waydroid-assistant.png" width="140" alt="Icône PS5 Fedora - Waydroid Assistant">
 </p>
 
 <h1 align="center">PS5 Fedora - Waydroid Assistant</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nexgen999/PS5-Fedora_Waydroid-Assistant/releases"><img src="https://img.shields.io/badge/version-0.1.2-3C6EB4" alt="Version 0.1.2"></a>
+  <a href="https://github.com/nexgen999/PS5-Fedora_Waydroid-Assistant/releases"><img src="https://img.shields.io/badge/version-0.1.3-3C6EB4" alt="Version 0.1.3"></a>
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">

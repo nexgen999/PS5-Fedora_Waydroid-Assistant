@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/icons/128/waydroid-assistant.png" width="88" alt="PS5 Fedora - Waydroid Assistant icon">
+  <img src="app/icons/128/ps5-waydroid-assistant.png" width="88" alt="PS5 Fedora - Waydroid Assistant icon">
 </p>
 
 <h1 align="center">Changelog</h1>
@@ -10,12 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.2-3C6EB4" alt="Version 0.1.2">
+  <img src="https://img.shields.io/badge/version-0.1.3-3C6EB4" alt="Version 0.1.3">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 and Libadwaita">
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-3C6EB4" alt="GPL-3.0-or-later license">
   <img src="https://img.shields.io/badge/repository-GitHub-181717?logo=github" alt="GitHub repository">
 </p>
+
+---
+
+## 0.1.3 - 2026-12-24
+
+### Fixes
+
+- **Icons**: the files were named `waydroid-assistant.png` while the installer and the application look for `ps5-waydroid-assistant.png`. The icons were not installed: not in the menu, dock, home page or About. They are renamed and installed in every size (48 to 512 px), with the old name accepted as a fallback by `install.sh`.
+- **Home**: the icon and title are centered, with the subtitle and status pills; the grey panel stays removed.
+- **Sidebar**: the terminal button is removed from the sidebar header (it stays at the top right of pages).
+- **About**: the application icon (112 px) is shown above the name.
 
 ---
 

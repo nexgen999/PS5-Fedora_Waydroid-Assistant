@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/icons/128/waydroid-assistant.png" width="88" alt="Icône PS5 Fedora - Waydroid Assistant">
+  <img src="app/icons/128/ps5-waydroid-assistant.png" width="88" alt="Icône PS5 Fedora - Waydroid Assistant">
 </p>
 
 <h1 align="center">Journal des versions</h1>
@@ -10,12 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.2-3C6EB4" alt="Version 0.1.2">
+  <img src="https://img.shields.io/badge/version-0.1.3-3C6EB4" alt="Version 0.1.3">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-3C6EB4" alt="Licence GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/d%C3%A9p%C3%B4t-GitHub-181717?logo=github" alt="Dépôt GitHub">
 </p>
+
+---
+
+## 0.1.3 - 2026-12-24
+
+### Corrections
+
+- **Icônes** : les fichiers s'appelaient `waydroid-assistant.png` alors que l'installation et l'application cherchent `ps5-waydroid-assistant.png`. Les icônes n'étaient donc pas installées : ni dans le menu, ni dans le dock, ni sur l'accueil, ni dans À propos. Elles sont renommées et installées dans toutes les tailles (48 à 512 px), avec l'ancien nom accepté en secours par `install.sh`.
+- **Accueil** : l'icône et le titre sont centrés, avec le sous-titre et les pastilles ; l'encart gris reste retiré.
+- **Barre latérale** : le bouton de terminal est retiré de l'en-tête latéral (il reste en haut à droite des pages).
+- **À propos** : l'icône de l'application (112 px) est affichée au-dessus du nom.
 
 ---
 

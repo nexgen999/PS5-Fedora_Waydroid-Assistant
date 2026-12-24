@@ -20,10 +20,15 @@ def build(window) -> Adw.NavigationPage:
     hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, halign=Gtk.Align.CENTER)
     hero.set_margin_top(24)
     hero.set_margin_bottom(12)
-    icon_file = paths.ICONS_DIR / "128" / f"{paths.APP_SLUG}.png"
+    icon_file = paths.ICONS_DIR / "256" / f"{paths.APP_SLUG}.png"
+    if not icon_file.is_file():
+        icon_file = paths.ICONS_DIR / "128" / f"{paths.APP_SLUG}.png"
+    if not icon_file.is_file():
+        icon_file = paths.ICONS_DIR / f"{paths.APP_SLUG}.png"
     if icon_file.is_file():
         image = Gtk.Image.new_from_file(str(icon_file))
-        image.set_pixel_size(96)
+        image.set_pixel_size(112)
+        image.set_halign(Gtk.Align.CENTER)
         hero.append(image)
     name = Gtk.Label(label=paths.APP_NAME, use_markup=False)
     name.add_css_class("title-1")

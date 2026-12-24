@@ -137,7 +137,6 @@ class MainWindow(Adw.ApplicationWindow):
         brand.append(self.header_title)
         header.set_title_widget(brand)
         header.pack_start(self.spinner)
-        header.pack_end(self.make_terminal_button())
         box.append(header)
 
         self.sidebar_list = Gtk.ListBox(css_classes=["navigation-sidebar"])
