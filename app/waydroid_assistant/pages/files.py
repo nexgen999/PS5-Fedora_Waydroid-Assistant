@@ -65,33 +65,52 @@ def _list_entries(folder: Path) -> tuple[list[tuple[str, bool, int]], bool]:
     return entries[:MAX_ENTRIES], truncated
 
 
+def _readable(folder: Path) -> bool:
+    """Vrai si le dossier est lisible par l'utilisateur courant."""
+    try:
+        return folder.is_dir() and os.access(folder, os.R_OK | os.X_OK)
+    except OSError:
+        return False
+
+
+def _storage_base(window) -> Path | None:
+    """Dossier lisible du stockage Android : source directe, ou montage bindfs."""
+    root = paths.ANDROID_ROOT
+    if _readable(root):
+        return root
+    mount_point = paths.mount_dir(window.config)
+    mounted = window.runner.capture(waydroid.mountpoint_check(mount_point), timeout=6)[0]
+    if mounted and _readable(mount_point):
+        return mount_point
+    return None
+
+
 def build(window) -> Adw.NavigationPage:
     root = paths.ANDROID_ROOT
     box = common.column()
-    root_exists = root.is_dir()
-    current, relative = _safe_relative(root, window.files_relative if root_exists else "")
-    window.files_relative = relative
-
-    if not root_exists:
-        box.append(common.notice("dialog-warning-symbolic", T("files.root_missing", path=str(root))))
-        box.append(
-            common.empty_state("folder-symbolic", T("files.missing_title"), T("files.missing_sub"))
-        )
-        return common.page(window, T("section.files"), common.scroller(box), refresh=window.refresh_section)
-
     mount_point = paths.mount_dir(window.config)
     mounted = window.runner.capture(waydroid.mountpoint_check(mount_point), timeout=6)[0]
+    base = _storage_base(window)
+    if base is not None:
+        current, relative = _safe_relative(base, window.files_relative)
+    else:
+        current, relative = root, ""
+    window.files_relative = relative
 
     # ------------------------------------------------------------- dossier Android
     folder_group = common.group(T("files.group"), T("files.group_desc"))
-    root_row = common.row(T("files.root_title"), str(root), "folder-symbolic")
-    root_row.add_suffix(
-        common.text_button(
-            T("files.open_fedora"),
-            lambda: common.open_folder(root),
-            icon="folder-open-symbolic",
+    shown = base if base is not None else root
+    root_row = common.row(T("files.root_title"), str(shown), "folder-symbolic")
+    if base is not None:
+        root_row.add_suffix(
+            common.text_button(
+                T("files.open_fedora"),
+                lambda target=base: common.open_folder(target),
+                icon="folder-open-symbolic",
+            )
         )
-    )
+    else:
+        root_row.add_suffix(common.pill(T("files.not_accessible"), "muted"))
     folder_group.add(root_row)
 
     mount_row = common.row(
@@ -132,6 +151,15 @@ def build(window) -> Adw.NavigationPage:
     folder_group.add(common.row(T("files.mount_note_title"), T("files.mount_note"), "dialog-information-symbolic"))
     common.add(box, folder_group)
     common.add(box, _share_group(window, root))
+
+    if base is None:
+        # Le stockage existe souvent mais appartient à root : l'utilisateur ne
+        # peut ni le lire ni l'ouvrir sans mot de passe. Le montage bindfs règle ça.
+        box.append(common.notice("dialog-warning-symbolic", T("files.restricted_notice", path=str(root))))
+        box.append(
+            common.empty_state("folder-symbolic", T("files.restricted_title"), T("files.restricted_sub"))
+        )
+        return common.page(window, T("section.files"), common.scroller(box), refresh=window.refresh_section)
 
     # ------------------------------------------------------------------ explorateur
     explorer_group = common.group(T("files.explorer_group"), T("files.explorer_desc"))
@@ -198,7 +226,11 @@ def build(window) -> Adw.NavigationPage:
 
 
 def _enter(window, relative: str, target: str) -> None:
-    root = paths.ANDROID_ROOT.resolve()
+    storage = _storage_base(window)
+    if storage is None:
+        window.refresh_section()
+        return
+    root = storage.resolve()
     base = (root / relative).resolve() if relative else root
     new_path = (base / target).resolve() if target else (root / relative).resolve()
     try:
@@ -314,7 +346,7 @@ def _share_group(window, root: Path) -> Adw.PreferencesGroup:
 
 def _mount(window, android_root: Path, mount_point: Path) -> None:
     window.exec(
-        waydroid.mount_script(android_root, mount_point),
+        waydroid.mount_script(android_root, mount_point, uid=os.getuid()),
         root=True,
         title=T("files.mount_title"),
         success_message=T("files.mounted_toast", path=str(mount_point)),

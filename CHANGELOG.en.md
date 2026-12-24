@@ -10,12 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-3C6EB4" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/version-0.1.1-3C6EB4" alt="Version 0.1.1">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 and Libadwaita">
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-3C6EB4" alt="GPL-3.0-or-later license">
   <img src="https://img.shields.io/badge/repository-GitHub-181717?logo=github" alt="GitHub repository">
 </p>
+
+---
+
+## 0.1.1 - 2026-12-24
+
+### Fixes
+
+- **Android files**: internal storage often belongs to root, so the application showed it as missing and Files asked for the password. The mount now uses `bindfs --mirror=<uid>` (installed with DNF if needed, fallback to `mount --bind`) so Android files belong to the user; the mini explorer and the **Open in Files** button go through that mount without a password. A message explains the situation and offers **Mount**.
+- **Application menu icon**: the `.desktop` entry uses the absolute path `/usr/local/bin/ps5-waydroid-assistant` and `TryExec`, so it starts even if `/usr/local/bin` is not in the graphical PATH.
+- **Launch**: removed the invalid `Gtk.Box` `wrap` property on the home page, and disabled markup for texts containing `&` (“Fixes & tweaks”, “MicroG & ReVanced”).
+- **Commands and presets**: tablet / phone mode, rotation lock, `waydroid session start`, session stop then container restart after each change, **Apply changes** button, GPU software mode, firewalld, Fedora → Android share, diagnostics, Google Play certification (see version 0.1.0 for the full list).
 
 ---
 

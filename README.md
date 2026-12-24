@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nexgen999/PS5-Fedora_Waydroid-Assistant/releases"><img src="https://img.shields.io/badge/version-0.1.0-3C6EB4" alt="Version 0.1.0"></a>
+  <a href="https://github.com/nexgen999/PS5-Fedora_Waydroid-Assistant/releases"><img src="https://img.shields.io/badge/version-0.1.1-3C6EB4" alt="Version 0.1.1"></a>
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -104,7 +104,7 @@ Les actions qui demandent les droits root passent par `pkexec` (fenêtre d'autor
 
 - Mini explorateur du stockage interne : `~/.local/share/waydroid/data/media/0` (dossiers, fichiers, tailles, dossier parent, actualiser).
 - Ouvre un fichier dans son application Fedora par défaut, affiche le dossier dans Fichiers, et propose **Installer** pour les APK.
-- **Monter dans l'explorateur Fedora** : `sudo mount --bind <stockage Android> ~/Waydroid` (dossier cible modifiable dans Réglages), puis bouton **Ouvrir le dossier monté** ; bouton **Démonter** (`sudo umount ~/Waydroid`). Le montage dure jusqu'au prochain redémarrage.
+- **Monter dans l'explorateur Fedora** : `sudo bindfs --mirror=$(id -u) <stockage Android> ~/Waydroid` (dossier cible modifiable dans Réglages ; `bindfs` est installé par DNF s'il manque, avec repli sur `mount --bind`). Le dossier monté appartient à ton compte : **Ouvrir le dossier monté** l'ouvre dans Fichiers sans mot de passe, même quand le stockage Android appartient à root. Bouton **Démonter** (`sudo umount ~/Waydroid`). Le montage dure jusqu'au prochain redémarrage.
 - **Partage Fedora → Android** : choisir un dossier (Téléchargements, Images, Musique, Vidéos, Documents) puis **Partager** : `sudo mount --bind ~/Downloads ~/.local/share/waydroid/data/media/0/Download` (même principe pour `Pictures`, `Music`, `Movies`, `Documents`). Les partages actifs sont listés avec un bouton **Démonter** ; ils disparaissent au redémarrage.
 
 ### Réglages
@@ -180,7 +180,7 @@ publication d'une release, ajout d'une langue, dépannage).
 | Résolution | `waydroid prop set persist.waydroid.width 1920` et `…height 1080` |
 | DPI | `sudo waydroid shell -- wm density 240` |
 | Remise à zéro affichage | `sudo waydroid shell -- wm size reset` · `sudo waydroid shell -- wm density reset` · `waydroid prop set persist.waydroid.width ""` · `…height ""` |
-| Monter les fichiers Android | `sudo mount --bind ~/.local/share/waydroid/data/media/0 ~/Waydroid` |
+| Monter les fichiers Android | `sudo bindfs --mirror=$(id -u) ~/.local/share/waydroid/data/media/0 ~/Waydroid` (repli : `sudo mount --bind`) |
 
 ## Développement
 

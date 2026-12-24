@@ -10,12 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-3C6EB4" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/version-0.1.1-3C6EB4" alt="Version 0.1.1">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-3C6EB4" alt="Licence GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/d%C3%A9p%C3%B4t-GitHub-181717?logo=github" alt="Dépôt GitHub">
 </p>
+
+---
+
+## 0.1.1 - 2026-12-24
+
+### Corrections
+
+- **Fichiers Android** : le stockage interne appartient souvent à root, donc l'application le voyait « introuvable » et Fichiers demandait le mot de passe. Le montage utilise maintenant `bindfs --mirror=<uid>` (installé par DNF si besoin, repli sur `mount --bind`) pour que les fichiers Android appartiennent à l'utilisateur ; le mini explorateur et le bouton **Ouvrir dans Fichiers** passent par ce montage sans mot de passe. Un message explique la situation et propose **Monter**.
+- **Icône du menu des applications** : l'entrée `.desktop` utilise le chemin absolu `/usr/local/bin/ps5-waydroid-assistant` et `TryExec`, pour se lancer même si `/usr/local/bin` n'est pas dans le PATH graphique.
+- **Lancement** : retrait de la propriété `wrap` invalide de `Gtk.Box` sur l'accueil, et désactivation du balisage des textes contenant `&` (« Correctifs & réglages », « MicroG & ReVanced »).
+- **Commandes et préréglages** : mode tablette / téléphone, blocage de la rotation, `waydroid session start`, arrêt de session puis redémarrage du conteneur après chaque modification, bouton **Appliquer les changements**, mode logiciel GPU, firewalld, partage Fedora → Android, diagnostics, certification Google Play (voir la version 0.1.0 pour la liste complète).
 
 ---
 

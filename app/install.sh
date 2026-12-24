@@ -99,6 +99,9 @@ if [ -f "$SOURCE/install.sh" ]; then
     install -m 0755 "$SOURCE/install.sh" "$PREFIX/app/install.sh"
 fi
 install -m 0644 "$SOURCE/${SLUG}.desktop" "$PREFIX/app/${SLUG}.desktop"
+if [ -f "$PREFIX/app/${SLUG}.desktop" ]; then
+    sed -i "s|^Exec=.*|Exec=$BIN|; s|^TryExec=.*|TryExec=$BIN|" "$PREFIX/app/${SLUG}.desktop"
+fi
 if [ -f "$SOURCE/version.txt" ]; then
     install -m 0644 "$SOURCE/version.txt" "$PREFIX/app/version.txt"
 fi
@@ -128,7 +131,14 @@ find "$PREFIX/app" -name "__pycache__" -type d -prune -exec rm -rf {} + 2>/dev/n
 install -d -m 0755 "$(dirname "$BIN")"
 ln -sfn "$PREFIX/app/${SLUG}" "$BIN"
 install -d -m 0755 "$(dirname "$DESKTOP")"
-install -m 0644 "$PREFIX/app/${SLUG}.desktop" "$DESKTOP"
+# Chemin absolu du lanceur : l'icône du menu des applications marche même si
+# /usr/local/bin n'est pas dans le PATH de la session graphique.
+awk -v bin="$BIN" '
+    /^Exec=/ { print "Exec=" bin; next }
+    /^TryExec=/ { print "TryExec=" bin; next }
+    { print }
+' "$PREFIX/app/${SLUG}.desktop" > "$DESKTOP"
+chmod 0644 "$DESKTOP"
 
 for size in $SIZES; do
     if [ -f "$PREFIX/app/icons/$size/${SLUG}.png" ]; then

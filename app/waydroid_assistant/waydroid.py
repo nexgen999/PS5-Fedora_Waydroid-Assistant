@@ -434,10 +434,29 @@ def ip_forward_reload() -> list[str]:
     return ["sysctl", "--system"]
 
 
-def mount_script(source: Path, target: Path) -> list[str]:
-    """Monte ``source`` sur ``target`` (création du dossier cible si besoin)."""
-    script = 'mkdir -p "$1" && mount --bind "$2" "$1"'
-    return ["sh", "-c", script, "sh", str(target), str(source)]
+def mount_script(source: Path, target: Path, uid: int | None = None) -> list[str]:
+    """Monte ``source`` sur ``target`` (création du dossier cible si besoin).
+
+    Avec ``uid``, utilise ``bindfs --mirror=<uid>`` pour que le dossier monté
+    appartienne à l'utilisateur, même si la source appartient à root
+    (stockage Android) ; ``bindfs`` est installé par DNF si absent, avec
+    repli sur ``mount --bind``.
+    """
+    if uid is None:
+        script = 'mkdir -p "$1" && mount --bind "$2" "$1"'
+        return ["sh", "-c", script, "sh", str(target), str(source)]
+    script = (
+        'mkdir -p "$1" || exit 1; '
+        'if ! command -v bindfs >/dev/null 2>&1; then '
+        '  dnf install -y bindfs >/dev/null 2>&1 || true; '
+        'fi; '
+        'if command -v bindfs >/dev/null 2>&1; then '
+        '  bindfs --mirror="$2" "$3" "$1"; '
+        'else '
+        '  mount --bind "$3" "$1"; '
+        'fi'
+    )
+    return ["sh", "-c", script, "sh", str(target), str(uid), str(source)]
 
 
 def umount_argv(mount_point: Path) -> list[str]:
