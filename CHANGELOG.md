@@ -10,12 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.1-3C6EB4" alt="Version 0.1.1">
+  <img src="https://img.shields.io/badge/version-0.1.2-3C6EB4" alt="Version 0.1.2">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-3C6EB4" alt="Licence GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/d%C3%A9p%C3%B4t-GitHub-181717?logo=github" alt="Dépôt GitHub">
 </p>
+
+---
+
+## 0.1.2 - 2026-12-24
+
+### Nouveautés et corrections
+
+- **Accueil** : l'icône de l'application est affichée en grand sur l'accueil, sans l'encart gris autour du titre ; le titre, la version et les pastilles restent affichés.
+- **Icône par défaut de l'application** : le fichier `.desktop` est installé sous le nom `io.github.nexgen999.WaydroidAssistant.desktop`, identique à l'identifiant de l'application. Le dock, le sélecteur de fenêtres et le menu des applications retrouvent donc l'icône de l'application.
+- **Bouton de mise à jour en haut** : un clic sur l'icône de mise à jour installe directement la nouvelle version (plus de confirmation), puis l'application se relance toute seule dès la fin de l'installation (`--no-update` pour éviter une boucle). La mise à jour automatique au lancement fait de même.
+- **Désinstallation** : l'ancien fichier `.desktop` (`ps5-waydroid-assistant.desktop`) est aussi supprimé.
 
 ---
 

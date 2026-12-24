@@ -10,12 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.1-3C6EB4" alt="Version 0.1.1">
+  <img src="https://img.shields.io/badge/version-0.1.2-3C6EB4" alt="Version 0.1.2">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 and Libadwaita">
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-3C6EB4" alt="GPL-3.0-or-later license">
   <img src="https://img.shields.io/badge/repository-GitHub-181717?logo=github" alt="GitHub repository">
 </p>
+
+---
+
+## 0.1.2 - 2026-12-24
+
+### New features and fixes
+
+- **Home**: the application icon is shown large on the home page, without the grey panel around the title; the title, version and status pills are still shown.
+- **Default application icon**: the `.desktop` file is installed as `io.github.nexgen999.WaydroidAssistant.desktop`, matching the application ID. The dock, window switcher and application menu now find the application icon.
+- **Top update button**: one click on the update icon installs the new version directly (no confirmation), then the application restarts by itself when installation finishes (`--no-update` to avoid a loop). Automatic update at launch does the same.
+- **Uninstall**: the old `.desktop` file (`ps5-waydroid-assistant.desktop`) is removed too.
 
 ---
 

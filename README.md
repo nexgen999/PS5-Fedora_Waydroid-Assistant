@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nexgen999/PS5-Fedora_Waydroid-Assistant/releases"><img src="https://img.shields.io/badge/version-0.1.1-3C6EB4" alt="Version 0.1.1"></a>
+  <a href="https://github.com/nexgen999/PS5-Fedora_Waydroid-Assistant/releases"><img src="https://img.shields.io/badge/version-0.1.2-3C6EB4" alt="Version 0.1.2"></a>
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -121,7 +121,7 @@ Version, licence GPL-3.0-or-later, liens (dépôt GitHub, changelog, MicroG RE, 
 2. Si une version est plus récente et que `auto_update` est activé : téléchargement de l'archive de release (ou de `main`), extraction, exécution de `app/install.sh --source …` via `pkexec` dans `/opt/ps5-waydroid-assistant`.
 3. Une fois l'installation terminée, l'application se ferme et se **relance automatiquement** avec `--no-update` pour éviter une boucle. Sans `--no-update` (lancement normal), la vérification a lieu à nouveau.
 
-L'icône de mise à jour en haut des pages permet aussi de vérifier ou d'installer manuellement. La désinstallation de l'application se fait depuis l'interface (`install.sh --uninstall`).
+L'icône de mise à jour en haut des pages lance aussi la vérification ou l'installation : un clic quand une version est disponible l'installe directement, puis l'application se relance toute seule dès la fin de l'installation. La désinstallation de l'application se fait depuis l'interface (`install.sh --uninstall`).
 
 ## Installation
 
@@ -146,7 +146,9 @@ sudo /opt/ps5-waydroid-assistant/app/install.sh --uninstall
 ```
 
 L'application est installée dans `/opt/ps5-waydroid-assistant`, avec le lanceur
-`/usr/local/bin/ps5-waydroid-assistant`, l'entrée de menu et les icônes hicolor.
+`/usr/local/bin/ps5-waydroid-assistant`, l'entrée de menu
+`io.github.nexgen999.WaydroidAssistant.desktop` (même nom que l'identifiant de l'application,
+pour l'icône dans le dock et le menu) et les icônes hicolor.
 Le script installe les dépendances manquantes avec `dnf`.
 
 ```bash

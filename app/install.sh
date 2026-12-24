@@ -8,7 +8,7 @@ SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE="$SRC"
 PREFIX="${PS5WA_PREFIX:-/opt/ps5-waydroid-assistant}"
 BIN="${PS5WA_BIN:-/usr/local/bin/ps5-waydroid-assistant}"
-DESKTOP="${PS5WA_DESKTOP:-/usr/share/applications/ps5-waydroid-assistant.desktop}"
+DESKTOP="${PS5WA_DESKTOP:-/usr/share/applications/io.github.nexgen999.WaydroidAssistant.desktop}"
 ICON="${PS5WA_ICON:-/usr/share/pixmaps/ps5-waydroid-assistant.png}"
 ICON_ROOT="${PS5WA_ICON_ROOT:-/usr/share/icons/hicolor}"
 SKIP_DEPS="${PS5WA_SKIP_DEPS:-0}"
@@ -63,6 +63,8 @@ fi
 if [ "$MODE" = "uninstall" ]; then
     rm -rf "$PREFIX"
     rm -f "$BIN" "$DESKTOP" "$ICON"
+    # Ancien nom du fichier .desktop (avant l'alignement sur l'identifiant de l'application).
+    rm -f "/usr/share/applications/${SLUG}.desktop" 2>/dev/null || true
     for size in $SIZES; do
         rm -f "$ICON_ROOT/${size}x${size}/apps/${SLUG}.png"
     done

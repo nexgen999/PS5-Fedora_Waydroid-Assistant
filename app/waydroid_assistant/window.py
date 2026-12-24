@@ -250,21 +250,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.update_buttons = alive
 
     def on_update_clicked(self) -> None:
-        """Clic sur l'icône de mise à jour : installe la MAJ ou la vérifie."""
+        """Clic sur l'icône de mise à jour : installe la MAJ tout de suite, ou la vérifie."""
         if self.app_update.available and self.app_update.version:
-            def go() -> None:
-                self.update_app()
-
-            from .pages import common
-
-            common.confirm(
-                self,
-                T("updater.install_title"),
-                T("updater.install_body", current=paths.APP_VERSION, version=self.app_update.version),
-                T("action.update"),
-                go,
-                destructive=False,
-            )
+            self.update_app()
         else:
             self.check_app_update()
 
