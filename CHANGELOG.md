@@ -1,0 +1,55 @@
+<p align="center">
+  <img src="app/icons/128/waydroid-assistant.png" width="88" alt="Icône PS5 Fedora - Waydroid Assistant">
+</p>
+
+<h1 align="center">Journal des versions</h1>
+
+<p align="center">
+  <b>PS5 Fedora - Waydroid Assistant</b> — l'historique des versions, en français.<br>
+  Version anglaise : <a href="CHANGELOG.en.md">CHANGELOG.en.md</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.0-3C6EB4" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
+  <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
+  <img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-3C6EB4" alt="Licence GPL-3.0-or-later">
+  <img src="https://img.shields.io/badge/d%C3%A9p%C3%B4t-GitHub-181717?logo=github" alt="Dépôt GitHub">
+</p>
+
+---
+
+## 0.1.0 - 2026-12-24
+
+### Première version
+
+- **Application GTK4 / Libadwaita** pour Fedora 45 sous GNOME : interface en français et en anglais (fichiers `app/langs/*.json`), thème clair / sombre / système, couleur d'accentuation, densité, terminal intégré.
+- **Waydroid en un clic** : installation avec `sudo dnf install -y waydroid`, désinstallation avec `sudo dnf remove -y waydroid`, état du paquet, du service et de la session.
+- **Service Waydroid** : boutons Démarrer, Arrêter et Redémarrer (`sudo systemctl start|stop|restart waydroid-container.service`) pour économiser des ressources.
+- **Conteneur Android** (documentation Waydroid) : `sudo waydroid container start|stop|restart|freeze|unfreeze` — geler et dégeler le conteneur sans fermer les applications.
+- **Image Android** : initialisation `VANILLA`, `FOSS` ou `GAPPS` avec les adresses OTA officielles (`https://ota.waydro.id/system` et `https://ota.waydro.id/vendor`), choix de la rom avec `-r lineage|bliss`, mise à jour (`sudo waydroid upgrade`), réinitialisation complète avec confirmation.
+- **Certification Google Play (GAPPS)** : lecture de l'`android_id` (`sudo waydroid shell -- sh -c "sqlite3 /data/data/*/*/gservices.db 'select value from main where name = \"android_id\";'"`), lien vers la page officielle d'enregistrement et rappel d'arrêter la session.
+- **Diagnostics** : `waydroid log -n 200`, `waydroid log -c`, `sudo waydroid logcat`, `systemctl status waydroid-container --no-pager`, vérification du noyau (`binder`, `ashmem`, `memfd`), `ip addr show`, lien vers le dépôt de bugs Waydroid.
+- **Applications (APK)** : installation d'un APK avec `waydroid app install`, liste des applications (`waydroid app list`), lancement (`waydroid app launch`) et désinstallation (`waydroid app remove`).
+- **Correctifs & réglages** :
+  - réseau : `sudo iptables -P FORWARD ACCEPT`, affichage des règles FORWARD, routage IPv4 immédiat et permanent (`/etc/sysctl.d/99-waydroid.conf`), ajout de `waydroid0` à la zone firewalld `trusted` (`firewall-cmd --zone=trusted --add-interface=waydroid0 --permanent` puis `--reload`) ;
+  - fenêtres : `waydroid prop set persist.waydroid.multi_windows true|false`, puis `waydroid session stop` et `sudo systemctl restart waydroid-container` ;
+  - résolution : `persist.waydroid.width`, `persist.waydroid.height` et marges, avec préréglages et valeurs personnalisées, puis arrêt de la session et redémarrage du conteneur ;
+  - DPI : `sudo waydroid shell -- wm density <DPI>` avec préréglages (160 à 420), bouton **DPI d'origine** (`wm density reset`) ;
+  - remise à zéro de l'affichage : `wm size reset`, `wm density reset`, suppression des propriétés `width` / `height` / marges, `waydroid session stop`, redémarrage du service ;
+  - **mode tablette / téléphone** : préréglages Mode tablette (1920 × 1080, DPI 160) et Mode téléphone (540 × 960, DPI 240) qui enchaînent résolution, DPI, arrêt de la session et redémarrage ; blocage de la rotation (`sudo waydroid shell -- settings put system accelerometer_rotation 0`, `1` pour réactiver) ;
+  - **appliquer les changements** : `waydroid session stop` puis `sudo systemctl restart waydroid-container` en un clic ; rappel affiché en haut de la page ;
+  - **démarrer la session** : bouton `waydroid session start` dans la page Waydroid, en plus de `waydroid session stop` ;
+  - comportement Android : `suspend`, `uevent`, `reverse_scrolling`, `cursor_on_subsurface`, `invert_colors` ;
+  - options de débogage : `no_presentation`, `cursor_force_shm`, `no_background_subsurface`, `use_subsurface` ;
+  - tactile et Wi-Fi par application : `fake_touch`, `fake_wifi` (91 caractères max) ;
+  - marges : `width_padding`, `height_padding` ;
+  - GPU et machines virtuelles : mode logiciel SwiftShader (`ro.hardware.gralloc=default` et `ro.hardware.egl=swiftshader` dans `[properties]` de `/var/lib/waydroid/waydroid.cfg`, puis `sudo waydroid upgrade -o`) et retour à l'accélération GPU.
+- **Catalogue MicroG & ReVanced** : MicroG RE (MorpheApp) installé en un clic (APK universel, téléchargement puis installation automatique), catalogue ReVanced / ReVanced Extended non-root (FiorenMas) filtré sur les versions universelles, x86_64 et x86 compatibles Waydroid, recherche, téléchargement ou téléchargement + installation.
+- **Gestionnaire de téléchargements local** : file d'attente, barres de progression, annulation, réessai, suppression, dossier `~/.local/share/ps5-waydroid-assistant/downloads`, index `downloads.json`, installation des APK téléchargés en un clic.
+- **Fichiers Android** : mini explorateur du stockage interne (`~/.local/share/waydroid/data/media/0`), ouverture des fichiers dans Fedora, installation directe des APK, montage du dossier dans l'explorateur Fedora avec `sudo mount --bind` (cible `~/Waydroid` modifiable dans les réglages) et démontage.
+- **Partage Fedora → Android** : montage d'un dossier Fedora dans Android avec `sudo mount --bind` — Téléchargements → `/sdcard/Download`, Images → `Pictures`, Musique → `Music`, Vidéos → `Movies`, Documents → `Documents` — avec la liste des partages actifs et bouton Démonter.
+- **Mise à jour automatique** : vérification de `version.txt` et des releases GitHub à chaque lancement, installation automatique de la nouvelle version avec `install.sh`, puis relance automatique de l'application (`--no-update` pour éviter une boucle). Vérification et mise à jour manuelles depuis l'icône en haut des pages, l'accueil ou la page À propos. Désinstallation de l'application depuis l'interface (`install.sh --uninstall`).
+- **Changelog en pleine page** : bouton dédié dans l'en-tête de chaque page, contenu français ou anglais selon la langue de l'interface.
+- **Icône** : logo Waydroid avec le petit personnage Freebuff qui fait sa musculation, déclinée en 48, 64, 128, 256 et 512 px.
+- **Documentation** : README, instructions d'installation et de développement, workflow GitHub Actions pour publier les releases.

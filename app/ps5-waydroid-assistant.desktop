@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PS5 Fedora - Waydroid Assistant
+Name[fr]=PS5 Fedora - Waydroid Assistant
+Comment=Install and manage Waydroid on Fedora: APKs, fixes, MicroG RE and ReVanced
+Comment[fr]=Installer et gérer Waydroid sur Fedora : APK, correctifs, MicroG RE et ReVanced
+Exec=ps5-waydroid-assistant
+Icon=ps5-waydroid-assistant
+Terminal=false
+Categories=System;Settings;Utility;
+Keywords=waydroid;android;fedora;apk;microg;revanced;emulator;container;tweaks;
+StartupNotify=true
+StartupWMClass=io.github.nexgen999.WaydroidAssistant
