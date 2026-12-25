@@ -19,6 +19,8 @@ Fedora 45 sous GNOME. Elle sert d'assistant Waydroid :
 - explorer les fichiers Android et monter le stockage dans l'explorateur Fedora ;
 - se mettre à jour toute seule depuis le dépôt GitHub et se relancer automatiquement ;
 - se désinstaller depuis l'interface ;
+- proposer le choix de la langue au premier lancement (8 langues : français, anglais,
+  espagnol, allemand, italien, portugais, russe, chinois simplifié) ;
 - afficher le changelog en pleine page, en français ou en anglais.
 
 ## 2. Installation
@@ -318,9 +320,12 @@ Fichiers utilisateur :
 
 1. Copier `app/langs/en.json` vers `app/langs/<code>.json` et traduire les valeurs.
 2. Ajouter `<code>: "<Nom>"` dans `LANG_NAMES` (`app/waydroid_assistant/i18n.py`).
-3. La nouvelle langue apparaît dans **Réglages → Langue**. Les clés absentes retombent
-   sur l'anglais.
+3. La nouvelle langue apparaît dans **Réglages → Langue** et dans la fenêtre de choix
+   du premier lancement. Les clés absentes retombent sur l'anglais.
 4. Pour le changelog : créer `CHANGELOG.<code>.md` (sinon l'anglais est utilisé).
+
+Pour re-proposer le choix de la langue au prochain lancement, mettre `"language_chosen": false`
+dans `~/.config/ps5-waydroid-assistant/config.json`.
 
 ### Ajouter une commande ou une propriété
 

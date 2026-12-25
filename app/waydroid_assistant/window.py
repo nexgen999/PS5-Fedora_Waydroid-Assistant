@@ -830,6 +830,41 @@ class MainWindow(Adw.ApplicationWindow):
         elif key == "terminal_open":
             self.set_terminal_visible(bool(value))
 
+    def prompt_language(self) -> None:
+        """Au premier lancement : propose le choix de la langue de l'application."""
+        if self.config.get("language_chosen"):
+            return
+        dialog = Adw.AlertDialog(heading=T("firstrun.title"), body=T("firstrun.body"))
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        box.set_margin_top(6)
+
+        def choose(code: str) -> None:
+            dialog.close()
+            self.config["language_chosen"] = True
+            self.set_language(code)
+
+        for code, name in i18n.available_languages().items():
+            button = Gtk.Button(label=name, hexpand=True)
+            if code == i18n.LANG:
+                button.add_css_class("suggested-action")
+            button.connect("clicked", lambda _button, c=code: choose(c))
+            box.append(button)
+        try:
+            dialog.set_extra_child(box)
+        except (AttributeError, TypeError):
+            pass
+        dialog.add_response("continue", T("firstrun.continue"))
+        dialog.set_default_response("continue")
+        dialog.set_close_response("continue")
+
+        def on_response(_dialog, response: str) -> None:
+            if response == "continue":
+                self.config["language_chosen"] = True
+                paths.save_config(self.config)
+
+        dialog.connect("response", on_response)
+        dialog.present(self)
+
     def set_language(self, code: str) -> None:
         code = i18n.set_language(code)
         self.config["language"] = code

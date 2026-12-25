@@ -6,11 +6,12 @@
 
 <p align="center">
   <b>Installer et gérer Waydroid sur Fedora 45 sous GNOME : APK, correctifs, MicroG RE, ReVanced, téléchargements et fichiers Android.</b><br>
-  Une interface graphique GTK4 / Libadwaita, en français et en anglais, avec un terminal intégré.
+  Une interface graphique GTK4 / Libadwaita, en huit langues (français, anglais, espagnol, allemand, italien, portugais, russe et chinois), avec un terminal intégré.
 </p>
 
 <p align="center">
-  <a href="https://github.com/nexgen999/PS5-Fedora_Waydroid-Assistant/releases"><img src="https://img.shields.io/badge/version-0.1.3-3C6EB4" alt="Version 0.1.3"></a>
+  <a href="https://github.com/nexgen999/PS5-Fedora_Waydroid-Assistant/releases"><img src="https://img.shields.io/badge/version-0.2.0-3C6EB4" alt="Version 0.2.0"></a>
+  <img src="https://img.shields.io/badge/langues-8-3C6EB4" alt="8 langues">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -109,7 +110,9 @@ Les actions qui demandent les droits root passent par `pkexec` (fenêtre d'autor
 
 ### Réglages
 
-Thème (Suivre GNOME, Clair, Sombre), couleur d'accentuation, animations, densité, langue (Français, English), terminal ouvert au lancement, vérification au lancement, installation automatique des mises à jour, dossier de montage.
+Thème (Suivre GNOME, Clair, Sombre), couleur d'accentuation, animations, densité, langue (Français, English, Español, Deutsch, Italiano, Português, Русский, 简体中文), terminal ouvert au lancement, vérification au lancement, installation automatique des mises à jour, dossier de montage.
+
+Au premier lancement, une fenêtre propose de choisir la langue de l'application. Le choix est enregistré et la fenêtre ne revient plus.
 
 ### À propos
 
@@ -200,7 +203,7 @@ app/
   install.sh                      installation / désinstallation
   version.txt                     version publiée (lue par l'auto-update)
   icons/                          icône (16 → 512 px) + PNG 512
-  langs/                          en.json, fr.json
+  langs/                          fr, en, es, de, it, pt, ru, zh (.json)
   waydroid_assistant/
     app.py, window.py             application et fenêtre principale
     theme.py, terminal.py, runner.py, i18n.py, paths.py, net.py
@@ -217,8 +220,15 @@ instruction.md
 
 ## Langues
 
-L'interface est en français (`fr.json`) et en anglais (`en.json`), avec repli sur l'anglais
-puis sur la clé. Pour ajouter une langue : copier `app/langs/en.json` vers `app/langs/<code>.json`,
+L'application est traduite en huit langues : français (`fr.json`), anglais (`en.json`),
+espagnol (`es.json`), allemand (`de.json`), italien (`it.json`), portugais (`pt.json`),
+russe (`ru.json`) et chinois simplifié (`zh.json`). Les clés absentes retombent sur l'anglais
+puis sur la clé brute.
+
+Au premier lancement, une fenêtre propose de choisir la langue. Le choix est ensuite
+modifiable dans **Réglages → Langue**.
+
+Pour ajouter une langue : copier `app/langs/en.json` vers `app/langs/<code>.json`,
 traduire les valeurs, puis ajouter le code dans `LANG_NAMES` (`app/waydroid_assistant/i18n.py`).
 
 ## Crédits

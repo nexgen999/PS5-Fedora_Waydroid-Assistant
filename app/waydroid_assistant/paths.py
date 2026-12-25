@@ -78,6 +78,7 @@ APPLICATIONS_DIR = _xdg("XDG_DATA_HOME", "~/.local/share") / "applications"
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "language": "fr",
+    "language_chosen": False,
     "theme": "system",
     "accent": "system",
     "animations": True,

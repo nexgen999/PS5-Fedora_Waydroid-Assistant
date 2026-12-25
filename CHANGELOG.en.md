@@ -10,12 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.3-3C6EB4" alt="Version 0.1.3">
+  <img src="https://img.shields.io/badge/version-0.2.0-3C6EB4" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/languages-8-3C6EB4" alt="8 languages">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 and Libadwaita">
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-3C6EB4" alt="GPL-3.0-or-later license">
   <img src="https://img.shields.io/badge/repository-GitHub-181717?logo=github" alt="GitHub repository">
 </p>
+
+---
+
+## 0.2.0 - 2026-12-25
+
+### New features
+
+- **Language choice at first launch**: a dialog opens on first launch and offers the eight available languages. The choice is saved in `~/.config/ps5-waydroid-assistant/config.json` (key `language_chosen`) and the dialog does not come back. The language can still be changed in **Settings → Language**.
+- **Eight languages**: French, English, Spanish, German, Italian, Portuguese, Russian and Simplified Chinese (`app/langs/es.json`, `de.json`, `it.json`, `pt.json`, `ru.json`, `zh.json`). Each file has every application key. Dynamic texts without a dedicated entry fall back to English.
+- **Settings → Language**: the drop-down lists the eight languages under their native names.
 
 ---
 

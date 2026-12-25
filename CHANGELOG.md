@@ -10,12 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.3-3C6EB4" alt="Version 0.1.3">
+  <img src="https://img.shields.io/badge/version-0.2.0-3C6EB4" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/langues-8-3C6EB4" alt="8 langues">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-3C6EB4" alt="Licence GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/d%C3%A9p%C3%B4t-GitHub-181717?logo=github" alt="Dépôt GitHub">
 </p>
+
+---
+
+## 0.2.0 - 2026-12-25
+
+### Nouveautés
+
+- **Choix de la langue au premier lancement** : une fenêtre s'affiche et propose les huit langues disponibles. Le choix est enregistré dans `~/.config/ps5-waydroid-assistant/config.json` (clé `language_chosen`) et la fenêtre ne revient plus. La langue reste modifiable dans **Réglages → Langue**.
+- **Huit langues** : français, anglais, espagnol, allemand, italien, portugais, russe et chinois simplifié (`app/langs/es.json`, `de.json`, `it.json`, `pt.json`, `ru.json`, `zh.json`). Chaque fichier contient toutes les clés de l'application. Les textes dynamiques sans entrée dédiée retombent sur l'anglais.
+- **Réglages → Langue** : la liste déroulante affiche les huit langues dans leur nom d'origine.
 
 ---
 

@@ -12,7 +12,16 @@ from typing import Any
 from . import paths
 
 LANG = "fr"
-LANG_NAMES = {"fr": "Français", "en": "English"}
+LANG_NAMES = {
+    "fr": "Français",
+    "en": "English",
+    "es": "Español",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "pt": "Português",
+    "ru": "Русский",
+    "zh": "简体中文",
+}
 _CACHE: dict[str, dict[str, str]] = {}
 
 

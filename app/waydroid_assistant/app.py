@@ -72,6 +72,7 @@ class WaydroidAssistantApplication(Adw.Application):
                 update_enabled=self.update_enabled,
             )
         self.window.present()
+        self.window.prompt_language()
 
 
 def main(argv: list[str] | None = None) -> int:
