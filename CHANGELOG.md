@@ -10,13 +10,23 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.0-3C6EB4" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/version-0.2.1-3C6EB4" alt="Version 0.2.1">
   <img src="https://img.shields.io/badge/langues-8-3C6EB4" alt="8 langues">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-3C6EB4" alt="Licence GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/d%C3%A9p%C3%B4t-GitHub-181717?logo=github" alt="Dépôt GitHub">
 </p>
+
+---
+
+## 0.2.1 - 2026-12-25
+
+### Nouveautés et corrections
+
+- **Popup bilingue** : la fenêtre de choix de la langue au premier lancement est en français et en anglais (titre, message et bouton Continuer / Continue), car la langue n'est pas encore choisie.
+- **Textes dynamiques traduits dans les 8 langues** : les messages du terminal (`run.*`), de la mise à jour (`updater.*`), du réseau (`net.*`), le bouton d'arrêt (`task.stop_requested`), les tailles de fichiers (`size.*` : o/Ko/Mo/Go, B/KB/MB/GB…) et les téléchargements interrompus (`downloads.interrupted`) passent par les fichiers de langue. L'ancien helper `_L` (français/anglais seulement) est retiré : tous les textes suivent la langue choisie.
+- **Relecture des 6 nouvelles langues** : traductions corrigées et raccourcies pour l'interface (titres de sections, boutons, pastilles, titres de dialogue) en espagnol, allemand, italien, portugais, russe et chinois.
 
 ---
 

@@ -54,6 +54,8 @@
   "terminal.toggle": "Afficher ou masquer le terminal",
   "terminal.copied": "Terminal copié dans le presse-papiers.",
 
+  "task.stop_requested": "Arrêt demandé…",
+
   "header.version_tip": "Version installée : {version}",
   "header.update_check": "Vérifier les mises à jour de l'application",
   "header.update_available": "Mise à jour disponible : {version}. Clique pour l'installer.",
@@ -427,6 +429,8 @@
   "downloads.status.done": "Terminé",
   "downloads.status.error": "Erreur",
   "downloads.status.cancelled": "Annulé",
+
+  "downloads.interrupted": "Interrompu",
   "downloads.done_group": "APK téléchargés",
   "downloads.done_desc": "Installe un APK dans Waydroid en un clic, ou supprime-le de l'ordinateur.",
   "downloads.done_sub": "{source} · {size} · {date}",
@@ -554,5 +558,33 @@
   "updater.auto_start": "Mise à jour de Waydroid Assistant vers la version {version}…",
   "updater.install_title": "Installer la mise à jour ?",
   "updater.install_body": "Version installée : {current}. Version disponible : {version}. L'application va installer la mise à jour, puis redémarrer automatiquement.",
-  "updater.uninstalling": "Désinstallation de Waydroid Assistant…"
+  "updater.uninstalling": "Désinstallation de Waydroid Assistant…",
+
+  "run.start_failed": "Impossible de lancer « {tool} » : {error}",
+  "run.stopped": "Commande interrompue.",
+  "run.polkit_refused": "Autorisation refusée ou annulée (polkit).",
+  "run.ok": "Terminé avec succès.",
+  "run.failed": "Échec de la commande (code {code}).",
+  "run.file_written": "Fichier écrit : {path}",
+  "run.write_failed": "Écriture impossible : {error}",
+  "run.write_failed_code": "Écriture impossible (code {code}).",
+  "net.bad_json": "Réponse JSON invalide",
+  "net.bad_github": "Réponse GitHub invalide",
+  "size.bytes": "o",
+  "size.kb": "Ko",
+  "size.mb": "Mo",
+  "size.gb": "Go",
+  "size.tb": "To",
+  "updater.no_release": "Aucune version publiée.",
+  "updater.looking": "Recherche de la dernière version…",
+  "updater.extracting": "Extraction de l'archive…",
+  "updater.bad_archive": "Archive d'installation invalide.",
+  "updater.installing": "Installation de la nouvelle version dans /opt/ps5-waydroid-assistant…",
+  "updater.failed": "La mise à jour a échoué. Consulte le terminal pour le détail.",
+  "updater.done": "Mise à jour terminée.",
+  "updater.script_missing": "install.sh introuvable.",
+  "updater.uninstall_failed": "La désinstallation a échoué.",
+  "updater.uninstalled": "Waydroid Assistant a été désinstallé.",
+  "updater.download_progress": "Téléchargement… {done} Kio",
+  "updater.download_progress_size": "Téléchargement… {done} Kio / {total} Kio"
 }

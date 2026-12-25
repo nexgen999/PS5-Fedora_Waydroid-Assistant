@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import paths
+from .i18n import T
 
 USER_AGENT = f"Ps5WaydroidAssistant/{paths.APP_VERSION} (Fedora; +{paths.REPO_URL})"
 Progress = Callable[[int, int | None], None]
@@ -30,7 +31,7 @@ def fetch_json(url: str, timeout: int = 20) -> Any:
     try:
         return json.loads(payload.decode("utf-8"))
     except ValueError as exc:
-        raise NetError("Réponse JSON invalide") from exc
+        raise NetError(T("net.bad_json")) from exc
 
 
 def fetch_json_list(url: str, timeout: int = 20) -> list[Any]:

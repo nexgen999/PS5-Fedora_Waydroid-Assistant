@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import paths
+from .i18n import T
 from .net import USER_AGENT
 
 Listener = Callable[[str, "DownloadItem"], None]  # (événement, élément)
@@ -28,12 +29,14 @@ _SAFE_NAME = re.compile(r"[^A-Za-z0-9._+() -]+")
 
 
 def format_size(value: float) -> str:
-    """Taille lisible : o, Ko, Mo, Go."""
-    for unit in ("o", "Ko", "Mo", "Go", "To"):
-        if value < 1024 or unit == "To":
-            return f"{value:.0f} {unit}" if unit == "o" else f"{value:.1f} {unit}"
+    """Taille lisible : o, Ko, Mo, Go (unités traduites)."""
+    keys = ("size.bytes", "size.kb", "size.mb", "size.gb", "size.tb")
+    for index, key in enumerate(keys):
+        unit = T(key)
+        if value < 1024 or index == len(keys) - 1:
+            return f"{value:.0f} {unit}" if index == 0 else f"{value:.1f} {unit}"
         value /= 1024
-    return f"{value:.1f} To"
+    return f"{value:.1f} {T(keys[-1])}"
 
 
 @dataclass
@@ -144,7 +147,7 @@ class DownloadManager:
                 continue
             if item.status in ("queued", "downloading"):
                 item.status = "error"
-                item.error = "Interrupted"
+                item.error = T("downloads.interrupted")
             self._items.append(item)
 
     def _save(self) -> None:

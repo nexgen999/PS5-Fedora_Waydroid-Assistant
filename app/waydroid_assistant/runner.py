@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from .i18n import _L
+from .i18n import T
 
 # Mots qui font penser à une erreur : la ligne est affichée en rouge.
 ERROR_HINTS = (
@@ -168,10 +168,7 @@ class Runner:
                 )
                 self._proc = proc
         except OSError as exc:
-            message = _L(
-                f"Impossible de lancer « {args[0]} » : {exc}",
-                f"Cannot start \"{args[0]}\": {exc}",
-            )
+            message = T("run.start_failed", tool=args[0], error=exc)
             if not quiet:
                 self.journal.emit(message, "err")
             return Result(False, 127, error=message)
@@ -189,25 +186,19 @@ class Runner:
         output = "\n".join(lines)
         if self._cancelled:
             if not quiet:
-                self.journal.emit(_L("Commande interrompue.", "Command stopped."), "info")
+                self.journal.emit(T("run.stopped"), "info")
             return Result(False, code, output, cancelled=True)
         if code != 0 and root and code in (126, 127):
-            message = _L(
-                "Autorisation refusée ou annulée (polkit).",
-                "Authorization refused or cancelled (polkit).",
-            )
+            message = T("run.polkit_refused")
             if not quiet:
                 self.journal.emit(message, "err")
             return Result(False, code, output, error=message)
         if code == 0:
             if not quiet:
-                self.journal.emit(_L("Terminé avec succès.", "Completed successfully."), "ok")
+                self.journal.emit(T("run.ok"), "ok")
         else:
             if not quiet:
-                self.journal.emit(
-                    _L(f"Échec de la commande (code {code}).", f"Command failed (exit code {code})."),
-                    "err",
-                )
+                self.journal.emit(T("run.failed", code=code), "err")
         return Result(code == 0, code, output)
 
     def cancel(self) -> None:
@@ -266,7 +257,7 @@ class Runner:
             except OSError as exc:
                 self.journal.emit(str(exc), "err")
                 return Result(False, 1, error=str(exc))
-            self.journal.emit(_L(f"Fichier écrit : {target}", f"File written: {target}"), "ok")
+            self.journal.emit(T("run.file_written", path=target), "ok")
             return Result(True, 0)
         self.journal.emit(f"$ sudo tee {target}", "cmd")
         command = [*elevation_prefix(), "sh", "-c", 'cat > "$1" && chmod 644 "$1"', "sh", str(target)]
@@ -282,25 +273,19 @@ class Runner:
                 check=False,
             )
         except (OSError, subprocess.SubprocessError) as exc:
-            message = _L(f"Écriture impossible : {exc}", f"Write failed: {exc}")
+            message = T("run.write_failed", error=exc)
             self.journal.emit(message, "err")
             return Result(False, 1, error=message)
         if proc.returncode != 0:
             output = (proc.stdout or "").strip()
             if proc.returncode in (126, 127):
-                message = _L(
-                    "Autorisation refusée ou annulée (polkit).",
-                    "Authorization refused or cancelled (polkit).",
-                )
+                message = T("run.polkit_refused")
             else:
-                message = output or _L(
-                    f"Écriture impossible (code {proc.returncode}).",
-                    f"Write failed (exit code {proc.returncode}).",
-                )
+                message = output or T("run.write_failed_code", code=proc.returncode)
             if output:
                 for line in output.splitlines():
                     self.journal.emit(line, "err")
             self.journal.emit(message, "err")
             return Result(False, proc.returncode, error=message)
-        self.journal.emit(_L(f"Fichier écrit : {target}", f"File written: {target}"), "ok")
+        self.journal.emit(T("run.file_written", path=target), "ok")
         return Result(True, 0)

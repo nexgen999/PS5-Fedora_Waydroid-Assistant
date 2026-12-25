@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from . import net, paths
+from .i18n import T
 
 MICROG_REPO = "MorpheApp/MicroG-RE"
 REVANCED_REPO = "FiorenMas/Revanced-And-Revanced-Extended-Non-Root"
@@ -253,7 +254,7 @@ def fetch_microg(force: bool = False) -> MicroGRelease:
             return parse_microg_release(cached)
     data = net.fetch_json(MICROG_LATEST_API)
     if not isinstance(data, dict):
-        raise net.NetError("Réponse GitHub invalide")
+        raise net.NetError(T("net.bad_github"))
     _cache_put("microg", data)
     return parse_microg_release(data)
 

@@ -22,7 +22,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from . import i18n, paths, updater, waydroid  # noqa: E402
 from .downloads import DownloadManager, DownloadItem, format_size  # noqa: E402
-from .i18n import T, _L  # noqa: E402
+from .i18n import T  # noqa: E402
 from .runner import Journal, Result, Runner, display_command  # noqa: E402
 from .sections import SECTIONS  # noqa: E402
 from .terminal import TerminalPane  # noqa: E402
@@ -333,7 +333,7 @@ class MainWindow(Adw.ApplicationWindow):
     def cancel_task(self) -> None:
         if not self.busy:
             return
-        self.journal.emit(_L("Arrêt demandé…", "Stop requested…"), "info")
+        self.journal.emit(T("task.stop_requested"), "info")
         self.runner.cancel()
 
     def clear_terminal(self) -> None:
@@ -834,7 +834,10 @@ class MainWindow(Adw.ApplicationWindow):
         """Au premier lancement : propose le choix de la langue de l'application."""
         if self.config.get("language_chosen"):
             return
-        dialog = Adw.AlertDialog(heading=T("firstrun.title"), body=T("firstrun.body"))
+        # Popup bilingue français / anglais : la langue n'est pas encore choisie.
+        dialog = Adw.AlertDialog(
+            heading=i18n.TB("firstrun.title"), body=i18n.TB("firstrun.body", sep="\n")
+        )
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         box.set_margin_top(6)
 
@@ -853,7 +856,7 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.set_extra_child(box)
         except (AttributeError, TypeError):
             pass
-        dialog.add_response("continue", T("firstrun.continue"))
+        dialog.add_response("continue", i18n.TB("firstrun.continue"))
         dialog.set_default_response("continue")
         dialog.set_close_response("continue")
 
@@ -938,11 +941,14 @@ class MainWindow(Adw.ApplicationWindow):
                 journal.emit(text, tag)
 
             def progress(done: int, total: int | None) -> None:
-                label = _L(
-                    f"Téléchargement… {done // 1024} Kio"
-                    + (f" / {total // 1024} Kio" if total else ""),
-                    f"Downloading… {done // 1024} KiB" + (f" / {total // 1024} KiB" if total else ""),
-                )
+                if total:
+                    label = T(
+                        "updater.download_progress_size",
+                        done=done // 1024,
+                        total=total // 1024,
+                    )
+                else:
+                    label = T("updater.download_progress", done=done // 1024)
                 report((done / total) if total else None, label)
 
             return updater.apply(on_log, progress)

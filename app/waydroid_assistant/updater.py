@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import net, paths, runner
-from .i18n import _L
+from .i18n import T
 
 VERSION_URL = f"{paths.RAW_BASE}/app/version.txt"
 # API GitHub : contenu non mis en cache (raw.githubusercontent.com garde un cache
@@ -89,7 +89,7 @@ def check() -> AppUpdate:
         notes_url = f"{paths.REPO_URL}/blob/{paths.BRANCH}/CHANGELOG.md"
 
     if not version:
-        return AppUpdate(error=error or _L("Aucune version publiée.", "No published version."))
+        return AppUpdate(error=error or T("updater.no_release"))
     return AppUpdate(
         available=parse_version(version) > parse_version(paths.APP_VERSION),
         version=version,
@@ -106,7 +106,7 @@ def _release_asset(release: dict | None) -> str:
 
 def apply(on_log: LogFn, progress=None) -> tuple[bool, str]:
     """Télécharge la dernière version et l'installe dans /opt (une seule élévation)."""
-    on_log(_L("Recherche de la dernière version…", "Looking for the latest version…"), "info")
+    on_log(T("updater.looking"), "info")
     try:
         release = _latest_release()
     except net.NetError:
@@ -119,7 +119,7 @@ def apply(on_log: LogFn, progress=None) -> tuple[bool, str]:
             net.download(url, archive, progress=progress)
         except net.NetError as exc:
             return False, str(exc)
-        on_log(_L("Extraction de l'archive…", "Extracting the archive…"), "info")
+        on_log(T("updater.extracting"), "info")
         try:
             with tarfile.open(archive) as bundle:
                 try:
@@ -131,24 +131,15 @@ def apply(on_log: LogFn, progress=None) -> tuple[bool, str]:
 
         candidates = [path for path in Path(temporary).rglob("app/install.sh")]
         if not candidates:
-            return False, _L("Archive d'installation invalide.", "Invalid installation archive.")
+            return False, T("updater.bad_archive")
         script = candidates[0]
         source = script.parent
-        on_log(
-            _L(
-                "Installation de la nouvelle version dans /opt/ps5-waydroid-assistant…",
-                "Installing the new version into /opt/ps5-waydroid-assistant…",
-            ),
-            "info",
-        )
+        on_log(T("updater.installing"), "info")
         argv = [*runner.elevation_prefix(), "bash", str(script), "--source", str(source)]
         result = runner.Runner(_journal_from(on_log)).run(argv)
         if not result.ok:
-            return False, _L(
-                "La mise à jour a échoué. Consulte le terminal pour le détail.",
-                "Update failed. See the terminal for details.",
-            )
-    return True, _L("Mise à jour terminée.", "Update complete.")
+            return False, T("updater.failed")
+    return True, T("updater.done")
 
 
 def relaunch(extra_args: list[str] | None = None) -> bool:
@@ -176,12 +167,12 @@ def relaunch(extra_args: list[str] | None = None) -> bool:
 def uninstall_self(on_log: LogFn) -> tuple[bool, str]:
     script = paths.APP_DIR / "install.sh"
     if not script.is_file():
-        return False, _L("install.sh introuvable.", "install.sh not found.")
+        return False, T("updater.script_missing")
     argv = [*runner.elevation_prefix(), "bash", str(script), "--uninstall"]
     result = runner.Runner(_journal_from(on_log)).run(argv)
     if not result.ok:
-        return False, _L("La désinstallation a échoué.", "Uninstallation failed.")
-    return True, _L("Waydroid Assistant a été désinstallé.", "Waydroid Assistant was uninstalled.")
+        return False, T("updater.uninstall_failed")
+    return True, T("updater.uninstalled")
 
 
 def _journal_from(on_log: LogFn):

@@ -54,6 +54,8 @@
   "terminal.toggle": "Show or hide the terminal",
   "terminal.copied": "Terminal copied to the clipboard.",
 
+  "task.stop_requested": "Stop requested…",
+
   "header.version_tip": "Installed version: {version}",
   "header.update_check": "Check for application updates",
   "header.update_available": "Update available: {version}. Click to install.",
@@ -427,6 +429,8 @@
   "downloads.status.done": "Done",
   "downloads.status.error": "Error",
   "downloads.status.cancelled": "Cancelled",
+
+  "downloads.interrupted": "Interrupted",
   "downloads.done_group": "Downloaded APKs",
   "downloads.done_desc": "Install an APK in Waydroid in one click, or delete it from the computer.",
   "downloads.done_sub": "{source} · {size} · {date}",
@@ -554,5 +558,33 @@
   "updater.auto_start": "Updating Waydroid Assistant to version {version}…",
   "updater.install_title": "Install the update?",
   "updater.install_body": "Installed version: {current}. Available version: {version}. The application will install the update, then restart automatically.",
-  "updater.uninstalling": "Uninstalling Waydroid Assistant…"
+  "updater.uninstalling": "Uninstalling Waydroid Assistant…",
+
+  "run.start_failed": "Cannot start \"{tool}\": {error}",
+  "run.stopped": "Command stopped.",
+  "run.polkit_refused": "Authorization refused or cancelled (polkit).",
+  "run.ok": "Completed successfully.",
+  "run.failed": "Command failed (exit code {code}).",
+  "run.file_written": "File written: {path}",
+  "run.write_failed": "Write failed: {error}",
+  "run.write_failed_code": "Write failed (exit code {code}).",
+  "net.bad_json": "Invalid JSON response",
+  "net.bad_github": "Invalid GitHub response",
+  "size.bytes": "B",
+  "size.kb": "KB",
+  "size.mb": "MB",
+  "size.gb": "GB",
+  "size.tb": "TB",
+  "updater.no_release": "No published version.",
+  "updater.looking": "Looking for the latest version…",
+  "updater.extracting": "Extracting the archive…",
+  "updater.bad_archive": "Invalid installation archive.",
+  "updater.installing": "Installing the new version into /opt/ps5-waydroid-assistant…",
+  "updater.failed": "Update failed. See the terminal for details.",
+  "updater.done": "Update complete.",
+  "updater.script_missing": "install.sh not found.",
+  "updater.uninstall_failed": "Uninstallation failed.",
+  "updater.uninstalled": "Waydroid Assistant was uninstalled.",
+  "updater.download_progress": "Downloading… {done} KiB",
+  "updater.download_progress_size": "Downloading… {done} KiB / {total} KiB"
 }

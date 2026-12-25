@@ -69,6 +69,10 @@ def T(key: str, **fmt: Any) -> str:
     return value
 
 
-def _L(fr: str, en: str) -> str:
-    """Choix direct entre deux variantes (textes dynamiques)."""
-    return fr if LANG == "fr" else en
+def TB(key: str, sep: str = " / ") -> str:
+    """Texte bilingue français puis anglais (dialogue avant le choix de la langue)."""
+    fr = _load("fr").get(key) or ""
+    en = _load("en").get(key) or fr
+    if not fr:
+        return en
+    return fr if fr == en else sep.join((fr, en))
